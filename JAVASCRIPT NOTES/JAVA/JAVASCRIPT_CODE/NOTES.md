@@ -661,3 +661,156 @@ console.log(add(10, 20));
 - A function runs when called.
 - `return` gives back a value.
 - `console.log()` only displays a value.
+
+# JavaScript Control Statements, Comparators & Equality
+
+## 1. Comparison Operators (Comparators)
+
+Comparators evaluate two values and return a boolean (`true` or `false`).
+
+| Operator | Meaning | Example | Result |
+| :--- | :--- | :--- | :--- |
+| `>` | Greater than | `10 > 5` | `true` |
+| `<` | Less than | `10 < 5` | `false` |
+| `>=` | Greater than or equal to | `10 >= 10` | `true` |
+| `<=` | Less than or equal to | `5 <= 10` | `true` |
+
+---
+
+## 2. Equality Operators: `==` vs `===`
+
+### Strict Equality (`===`) and Strict Inequality (`!==`)
+* **Recommended default.**
+* Checks **both value and data type** without type coercion.
+
+```javascript
+5 === 5;      // true
+5 === "5";    // false (number vs string)
+5 !== "5";    // true
+
+```markdown
+# JavaScript Control Statements, Comparators & Equality
+
+## 1. Comparison Operators (Comparators)
+
+Comparators evaluate two values and return a boolean (`true` or `false`).
+
+| Operator | Meaning | Example | Result |
+| :--- | :--- | :--- | :--- |
+| `>` | Greater than | `10 > 5` | `true` |
+| `<` | Less than | `10 < 5` | `false` |
+| `>=` | Greater than or equal to | `10 >= 10` | `true` |
+| `<=` | Less than or equal to | `5 <= 10` | `true` |
+
+---
+
+## 2. Equality Operators: `==` vs `===`
+
+### Strict Equality (`===`) and Strict Inequality (`!==`)
+* **Recommended default.**
+* Checks **both value and data type** without type coercion.
+
+```javascript
+5 === 5;      // true
+5 === "5";    // false (number vs string)
+5 !== "5";    // true
+```
+
+### Loose Equality (`==`) and Loose Inequality (`!=`)
+* Converts operands to a common type before comparing (**type coercion**), which can cause surprising bugs.
+
+```javascript
+5 == "5";          // true ("5" is coerced to 5)
+0 == false;        // true
+null == undefined; // true
+```
+
+> **Rule of thumb:** Always prefer `===` and `!==` unless you have a specific reason to allow type coercion.
+
+---
+
+## 3. Logical Operators (Combining Conditions)
+
+* `&&` (Logical AND): `true` only if **all** conditions are `true` (short-circuits on first falsy value).
+* `||` (Logical OR): `true` if **at least one** condition is `true` (short-circuits on first truthy value).
+* `!` (Logical NOT): Flips a boolean (`!true` -> `false`).
+
+```javascript
+let age = 20;
+let hasId = true;
+
+if (age >= 18 && hasId) {
+    console.log("Entry allowed");
+}
+```
+
+---
+
+## 4. Truthy and Falsy Values
+
+In conditional checks, JavaScript coerces values to booleans.
+
+### Falsy Values (Only 8 in JavaScript)
+1. `false`
+2. `0`
+3. `-0`
+4. `0n` (`BigInt` zero)
+5. `""` (empty string)
+6. `null`
+7. `undefined`
+8. `NaN`
+
+Everything else—including `"0"`, `"false"`, `[]` (empty array), and `{}` (empty object)—is **truthy**.
+
+---
+
+## 5. Control Statements: `if`, `else if`, `else`
+
+```javascript
+let score = 84;
+
+if (score >= 90) {
+    console.log("Grade A");
+} else if (score >= 75) {
+    console.log("Grade B");
+} else if (score >= 60) {
+    console.log("Grade C");
+} else {
+    console.log("Needs improvement");
+}
+```
+
+### Ternary Operator (Compact `if / else`)
+Best for simple value assignments:
+
+```javascript
+let status = score >= 60 ? "Pass" : "Fail";
+```
+
+---
+
+## 6. Quick Trace Examples & Pitfalls
+
+1. **Chained comparisons don't work like math:**
+   ```javascript
+   // Wrong: (10 > 5) evaluates to true, then true > 2 -> 1 > 2 -> false
+   console.log(10 > 5 > 2); // false
+
+   // Right:
+   console.log(10 > 5 && 5 > 2); // true
+   ```
+
+2. **Assignment (`=`) inside `if`:**
+   ```javascript
+   let x = 0;
+   if ((x = 5)) { // assigns 5 (truthy) instead of comparing
+       console.log(x); // 5
+   }
+   ```
+
+3. **Comparing `NaN`:**
+   ```javascript
+   NaN === NaN; // false — use Number.isNaN(value) instead
+   ```
+
+```

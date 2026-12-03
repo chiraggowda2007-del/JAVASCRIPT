@@ -1,0 +1,26 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Active JavaScript in Terminal",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--require",
+				"${workspaceFolder}/node-browser-shim.js",
+				"${file}"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"clear": true
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		}
+	]
+}
